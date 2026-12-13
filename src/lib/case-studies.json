@@ -1,0 +1,155 @@
+{
+  "movie-bot": {
+    "summary": "I designed, developed and deployed a Telegram bot that combines movie tracking, playlists and recommendations in one chat.",
+    "problem": "Tracking watched movies and choosing what to watch next meant juggling lists, notes and streaming apps. Telegram’s messages and buttons also constrained how a library and playlist manager could be presented.",
+    "decisions": [
+      {
+        "title": "Callback-driven navigation",
+        "detail": "A callback-data scheme and state handling support paginated inline navigation and dynamic library sorting within Telegram’s interface."
+      },
+      {
+        "title": "SQLite-backed library",
+        "detail": "SQLite stores the library and playlists, keeping management lightweight on a small database."
+      },
+      {
+        "title": "TMDB collections",
+        "detail": "TMDB integration automatically groups franchise movies into official collections."
+      },
+      {
+        "title": "Feedback and playlist controls",
+        "detail": "Movie cards support playlist creation and removal, while like/dislike feedback builds a personal taste profile."
+      }
+    ],
+    "outcomes": [
+      "Deployed on an Oracle Cloud VM and available for visitors to try in Telegram.",
+      "Combined movie tracking, playlist management and personalised recommendations in one chat."
+    ]
+  },
+  "artist-portfolio": {
+    "summary": "I led the architecture, CMS integration and deployment of a portfolio that lets artist Eliza Tremzina manage her own work.",
+    "problem": "The artist needed to publish and reorder projects with images, MP4 video and YouTube embeds without touching code. The challenge was to support mixed-media galleries through an editing workflow simple enough for a non-technical client.",
+    "decisions": [
+      {
+        "title": "Ordered Markdown content",
+        "detail": "Markdown entries with explicit project ordering provide a straightforward content model for publishing and reordering work."
+      },
+      {
+        "title": "Static pages with Astro",
+        "detail": "Astro generates a static page for each project, keeping the site lightweight rather than relying on a heavy platform."
+      },
+      {
+        "title": "Mixed-media gallery blocks",
+        "detail": "Separate image, MP4 and YouTube blocks support the artist’s different media within one content model."
+      },
+      {
+        "title": "Git-backed visual editing",
+        "detail": "Decap CMS, Netlify Identity and Git Gateway connect visual editing to repository-backed content so the artist does not need to edit code."
+      }
+    ],
+    "outcomes": [
+      "Delivered a static portfolio that the client updates independently through a visual editor.",
+      "Supported project publishing, reordering and mixed-media galleries in one workflow."
+    ]
+  },
+  "sky-management": {
+    "summary": "I contributed backend development and system architecture to a team-built Django portal for engineering management.",
+    "problem": "Departments, teams and project dependencies were tracked in spreadsheets, making ownership slow to find and error-prone. The system needed a relational model, searchable information and Excel imports that could be safely rerun.",
+    "decisions": [
+      {
+        "title": "Unified dashboard",
+        "detail": "A hub-and-spoke architecture brings departments, teams and dependencies together around one dashboard."
+      },
+      {
+        "title": "Identity-aware profiles",
+        "detail": "The UserProfile system connects user identity with profile data; role-based permissions remain a next step."
+      },
+      {
+        "title": "Multi-field Django search",
+        "detail": "Django Q objects support searches across multiple fields to help users find organisational information."
+      },
+      {
+        "title": "Repeatable Excel imports",
+        "detail": "The custom master_sync command imports organisational data into a relational model and is idempotent, allowing safe repeated runs."
+      }
+    ],
+    "outcomes": [
+      "The project brings departments, teams and dependencies into one searchable portal.",
+      "Its idempotent sync command supports repeatable imports from Excel."
+    ]
+  },
+  "meal-helper": {
+    "summary": "I built a Kotlin Android recipe finder with a Compose interface and offline access to saved meals.",
+    "problem": "Recipe sites are cluttered and unavailable offline in the kitchen. Meal Helper needed to combine online recipe search with reliable access to locally saved meals.",
+    "decisions": [
+      {
+        "title": "Compose interface",
+        "detail": "Jetpack Compose provides the recipe-search and viewing interface."
+      },
+      {
+        "title": "Offline storage with Room",
+        "detail": "Recipes are saved in a local Room database so saved meals remain accessible without a connection."
+      },
+      {
+        "title": "MVVM and coroutines",
+        "detail": "MVVM with coroutines manages networking and UI state across online results and locally stored meals."
+      },
+      {
+        "title": "Manual API integration",
+        "detail": "I used HttpURLConnection and manual JSON parsing for TheMealDB to understand the networking layer that libraries usually hide."
+      }
+    ],
+    "outcomes": [
+      "Delivered searchable recipe results from TheMealDB in a native Android app.",
+      "Enabled offline viewing of saved meals through local storage."
+    ]
+  },
+  "crossmath": {
+    "summary": "I built Crossmath Puzzle, a lightweight Android maths puzzle game in Kotlin with its own solver.",
+    "problem": "I wanted to build a lightweight puzzle game that also exercised my algorithm-design skills. I needed to generate and validate boards so every puzzle had a valid solution.",
+    "decisions": [
+      {
+        "title": "Grid-based interface",
+        "detail": "I used a grid-based UI to present the maths puzzles."
+      },
+      {
+        "title": "Solver-backed validation",
+        "detail": "I built solver logic to validate boards and check that puzzles had a valid solution."
+      },
+      {
+        "title": "Lightweight design",
+        "detail": "I kept the game lightweight to support fast loading."
+      }
+    ],
+    "outcomes": [
+      "I delivered a playable Android maths puzzle game.",
+      "I backed the game with a working solver that validates boards."
+    ]
+  },
+  "literature-review-platform": {
+    "summary": "I am developing a full-stack research platform for reference import, duplicate detection and human-controlled screening in systematic literature reviews.",
+    "problem": "Screening 1,000 studies takes 8–17 hours, with cognitive fatigue contributing to an error rate of around 10%. The platform aims to automate reference handling while leaving screening decisions with researchers.",
+    "decisions": [
+      {
+        "title": "Risk-first development",
+        "detail": "The 26-week spiral plan prioritises deduplication, the highest-risk part, while allowing the interface and database to be revisited."
+      },
+      {
+        "title": "Deduplication with a fallback",
+        "detail": "I am researching three algorithms alongside a proven-library fallback, targeting at least 96% accuracy on inconsistent reference files."
+      },
+      {
+        "title": "Multi-source reference import",
+        "detail": "RIS and CSV support is planned for references from PubMed, Scopus and Google Scholar, using Django REST Framework, PostgreSQL and React."
+      },
+      {
+        "title": "Human-controlled screening",
+        "detail": "The planned interface combines keyboard shortcuts, high contrast and an audit trail with automatic PRISMA 2020 flowcharts."
+      }
+    ],
+    "outcomes": [
+      "Target at least 96% duplicate-detection accuracy on synthetic test files.",
+      "Process 1,000 records in under five minutes.",
+      "Help new users become productive in under ten minutes."
+    ]
+  }
+}

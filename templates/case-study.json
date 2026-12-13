@@ -1,0 +1,20 @@
+{
+  "my-new-project": {
+    "summary": "One sentence about what I built and my contribution.",
+    "problem": "Who needed the project and why. Describe the problem in one or two sentences.",
+    "decisions": [
+      {
+        "title": "A technical decision",
+        "detail": "What I chose and why it suited the project."
+      },
+      {
+        "title": "Another technical decision",
+        "detail": "Explain the trade-off or challenge, not just the tool name."
+      }
+    ],
+    "outcomes": [
+      "What I delivered or verified, without invented metrics.",
+      "For unfinished work, describe expected results instead."
+    ]
+  }
+}
